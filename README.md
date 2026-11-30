@@ -18,8 +18,8 @@ In Shadowrocket, go to **Config** → **Module** → **+** → paste the raw URL
 https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
 ```
 
-- Pure domain-level `[Rule]` blocking (~150 curated ad SDK domains: Pangle/ByteDance, Tencent GDT, Baidu MobAds, Kuaishou, Alimama, Sigmob/TopOn/Mintegral, Google AdMob/DoubleClick, Apple iAd, X Ads, etc.).
-- **Zero `[MITM]` / Zero `[Script]`**: minimal RAM usage (avoids iOS 50 MB Network Extension OOM kills) and zero SSL Pinning / page breakage.
+- Pure domain-level `[Rule]` blocking (~208 curated ad SDK domains: Pangle/ByteDance, Tencent GDT & Tencent Video splash, Baidu MobAds, Kuaishou, Alimama, Sigmob/TopOn/Mintegral, Google AdMob/DoubleClick, Apple iAd, X Ads, etc.) plus minimal URL Rewrite for Qinbaobao (`api.qbb6.com/ad/`).
+- **Minimal footprint (1 MITM hostname, 0 JS scripts)**: negligible RAM usage (avoids iOS 50 MB Network Extension OOM kills) and zero SSL Pinning / page breakage.
 - Safe to combine with standalone app-specific modules (e.g. Bilibili, Weibo, YouTube) and your local MITM certificate module.
 
 ## Key Optimizations (`default-dns-protected.conf`)

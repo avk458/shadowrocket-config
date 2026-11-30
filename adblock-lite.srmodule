@@ -1,5 +1,5 @@
 #!name=轻量去广告
-#!desc=纯域名级轻量化去广告模块（无 MITM / 无脚本，零内存压力，不误杀山姆/X 等正常页面）
+#!desc=v20261130-2112 · 通用SDK+腾讯视频+亲宝宝
 #!raw-url=https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
 
 [Rule]
@@ -258,3 +258,10 @@ DOMAIN-SUFFIX,rubiconproject.com,REJECT
 DOMAIN-SUFFIX,casalemedia.com,REJECT
 DOMAIN-SUFFIX,smartadserver.com,REJECT
 DOMAIN-SUFFIX,mgid.com,REJECT
+
+[URL Rewrite]
+# 亲宝宝自研广告接口（开屏/信息流/弹窗）
+^https?:\/\/api\.qbb6\.com\/ad\/ - reject
+
+[MITM]
+hostname = %APPEND% api.qbb6.com
