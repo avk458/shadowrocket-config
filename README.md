@@ -1,0 +1,21 @@
+# Shadowrocket Config
+
+Personal Shadowrocket configuration repository.
+
+## Import URL (Shadowrocket)
+
+In Shadowrocket, go to **Config** → **+** → paste the raw URL below and download:
+
+```text
+https://raw.githubusercontent.com/avk458/shadowrocket-config/main/default-dns-protected.conf
+```
+
+## Key Optimizations (`default-dns-protected.conf`)
+
+- **Block HTTP/3 (QUIC / UDP:443)**: Enables `AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP` so iOS apps (X/Twitter, Reddit, YouTube, Instagram, etc.) immediately fall back to TCP/HTTP2 instead of stalling on QUIC-over-TCP over VLESS + Reality + Vision.
+- **Resilient Anti-Leak DNS**:
+  - Sets `dns-fallback = true` so `fallback-dns-server` (`dns.google`) works when primary DoH (`cloudflare-dns.com`) resets on mobile IP changes.
+  - Uses IP-based domestic DoH (`https://223.5.5.5/dns-query,https://1.12.12.12/dns-query`) for `direct-dns-server` and `proxy-dns-server` to eliminate domain bootstrap overhead/loops.
+  - Adds `DOMAIN-SUFFIX,alidns.com,DIRECT` and explicit `PROXY` rules for DoH endpoints & high-frequency overseas services (Grok, ChatGPT, Claude, Reddit, Discord) to avoid unnecessary remote DoH lookups for `GEOIP,CN`.
+  - Adds `,no-resolve` to all LAN `IP-CIDR` rules.
+- **Clean `[MITM]`**: Disabled by default (`enable = false`, `h2 = false`) with no private CA certificate stored in Git.
