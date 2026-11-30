@@ -10,6 +10,18 @@ In Shadowrocket, go to **Config** → **+** → paste the raw URL below and down
 https://raw.githubusercontent.com/avk458/shadowrocket-config/main/default-dns-protected.conf
 ```
 
+### Lightweight AdBlock Module (`adblock-lite.srmodule`)
+
+In Shadowrocket, go to **Config** → **Module** → **+** → paste the raw URL below and enable it:
+
+```text
+https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
+```
+
+- Pure domain-level `[Rule]` blocking (~150 curated ad SDK domains: Pangle/ByteDance, Tencent GDT, Baidu MobAds, Kuaishou, Alimama, Sigmob/TopOn/Mintegral, Google AdMob/DoubleClick, Apple iAd, X Ads, etc.).
+- **Zero `[MITM]` / Zero `[Script]`**: minimal RAM usage (avoids iOS 50 MB Network Extension OOM kills) and zero SSL Pinning / page breakage.
+- Safe to combine with standalone app-specific modules (e.g. Bilibili, Weibo, YouTube) and your local MITM certificate module.
+
 ## Key Optimizations (`default-dns-protected.conf`)
 
 - **Block HTTP/3 (QUIC / UDP:443)**: Enables `AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP` so iOS apps (X/Twitter, Reddit, YouTube, Instagram, etc.) immediately fall back to TCP/HTTP2 instead of stalling on QUIC-over-TCP over VLESS + Reality + Vision.
