@@ -1,5 +1,5 @@
 #!name=轻量去广告
-#!desc=v20261130-2128 · 通用SDK+HTTPDNS+腾讯视频+亲宝宝
+#!desc=v20261130-2138 · 通用SDK+HTTPDNS+腾讯视频+亲宝宝
 #!raw-url=https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
 
 [Rule]
@@ -71,6 +71,7 @@ DOMAIN-SUFFIX,tobapplog.ctobsnssdk.com,REJECT
 DOMAIN-SUFFIX,gdt.qq.com,REJECT
 DOMAIN-SUFFIX,gdtimg.com,REJECT
 DOMAIN-SUFFIX,ugdtimg.com,REJECT
+DOMAIN-SUFFIX,ugd.gtimg.com,REJECT
 DOMAIN-SUFFIX,l.qq.com,REJECT
 DOMAIN,sdk.e.qq.com,REJECT
 DOMAIN-KEYWORD,adsmind,REJECT
@@ -82,6 +83,12 @@ DOMAIN,info4.video.qq.com,REJECT
 DOMAIN,info6.video.qq.com,REJECT
 DOMAIN,sdkconfig.video.qq.com,REJECT
 DOMAIN-SUFFIX,trace.video.qq.com,REJECT
+DOMAIN,h.trace.qq.com,REJECT
+DOMAIN,rmonitor.qq.com,REJECT
+DOMAIN,vi.bls.mdt.qq.com,REJECT
+DOMAIN,x.research.qq.com,REJECT
+DOMAIN,hc.tdm.qq.com,REJECT
+DOMAIN,receiver.tdm.qq.com,REJECT
 DOMAIN,btrace.qq.com,REJECT
 DOMAIN,btrace.video.qq.com,REJECT
 DOMAIN,dp3.qq.com,REJECT
@@ -228,11 +235,15 @@ DOMAIN,appcloud2.in.zhihu.com,REJECT
 DOMAIN,sugar.zhihu.com,REJECT
 DOMAIN,crash2.zhihu.com,REJECT
 
+# 亲宝宝日志上报域名
+DOMAIN-SUFFIX,apilog.qbb6.com,REJECT
+
 # ==========================================
 # 7. 海外主流广告 SDK (Google / Apple / X / 聚合广告)
 # ==========================================
 # Google Ads / AdMob / App Analytics
 DOMAIN-SUFFIX,doubleclick.net,REJECT
+DOMAIN-SUFFIX,doubleclick-cn.net,REJECT
 DOMAIN-SUFFIX,googlesyndication.com,REJECT
 DOMAIN-SUFFIX,googleadservices.com,REJECT
 DOMAIN-SUFFIX,adservice.google.com,REJECT
