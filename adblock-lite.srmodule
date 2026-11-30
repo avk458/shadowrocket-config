@@ -1,8 +1,36 @@
 #!name=轻量去广告
-#!desc=v20261130-2112 · 通用SDK+腾讯视频+亲宝宝
+#!desc=v20261130-2128 · 通用SDK+HTTPDNS+腾讯视频+亲宝宝
 #!raw-url=https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
 
 [Rule]
+# ==========================================
+# 0. 防绕过：拦截常见商业 HTTPDNS（防止 App 绕过域名规则直连广告 IP）
+# ==========================================
+# 腾讯云 HTTPDNS（仅拦截 HTTPDNS 专用 IP，不拦截 119.29.29.29 公共 DNS）
+IP-CIDR,119.29.29.98/32,REJECT,no-resolve
+IP-CIDR,119.29.29.99/32,REJECT,no-resolve
+IP-CIDR,182.254.116.116/32,REJECT,no-resolve
+# 阿里云 HTTPDNS
+DOMAIN,httpdns.alicdn.com,REJECT
+DOMAIN,httpdns-api.aliyuncs.com,REJECT
+DOMAIN,httpdns-sc.aliyuncs.com,REJECT
+IP-CIDR,203.107.1.0/24,REJECT,no-resolve
+# 字节跳动 / 穿山甲 HTTPDNS
+DOMAIN,httpdns.volcengineapi.com,REJECT
+DOMAIN,dig.bdurl.net,REJECT
+DOMAIN,dig.zjurl.cn,REJECT
+# 百度 / 快手 / 美团 / 网易 / 京东 HTTPDNS
+DOMAIN,httpdns.baidu.com,REJECT
+DOMAIN,httpsdns.baidu.com,REJECT
+DOMAIN,httpdns.baidubce.com,REJECT
+DOMAIN,kuaishou.httpdns.pro,REJECT
+DOMAIN,httpdns.kwd.inkuai.com,REJECT
+DOMAIN,httpdns.meituan.com,REJECT
+DOMAIN,httpdns.music.163.com,REJECT
+DOMAIN,httpdns.n.netease.com,REJECT
+DOMAIN,dns.jd.com,REJECT
+IP-CIDR,101.124.19.122/32,REJECT,no-resolve
+
 # ==========================================
 # 1. 字节跳动 / 穿山甲 (Pangle / CSJ)
 # ==========================================
@@ -45,8 +73,11 @@ DOMAIN-SUFFIX,gdtimg.com,REJECT
 DOMAIN-SUFFIX,ugdtimg.com,REJECT
 DOMAIN-SUFFIX,l.qq.com,REJECT
 DOMAIN,sdk.e.qq.com,REJECT
-DOMAIN,adsmind.apdcdn.tc.qq.com,REJECT
-DOMAIN,adsmind.tc.qq.com,REJECT
+DOMAIN-KEYWORD,adsmind,REJECT
+DOMAIN,vmind.qqvideo.tc.qq.com,REJECT
+DOMAIN,adss.video.qq.com,REJECT
+DOMAIN,mcgi.v.qq.com,REJECT
+DOMAIN,vmat.gtimg.com,REJECT
 DOMAIN,info4.video.qq.com,REJECT
 DOMAIN,info6.video.qq.com,REJECT
 DOMAIN,sdkconfig.video.qq.com,REJECT
