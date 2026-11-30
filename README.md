@@ -18,4 +18,15 @@ https://raw.githubusercontent.com/avk458/shadowrocket-config/main/default-dns-pr
   - Uses IP-based domestic DoH (`https://223.5.5.5/dns-query,https://1.12.12.12/dns-query`) for `direct-dns-server` and `proxy-dns-server` to eliminate domain bootstrap overhead/loops.
   - Adds `DOMAIN-SUFFIX,alidns.com,DIRECT` and explicit `PROXY` rules for DoH endpoints & high-frequency overseas services (Grok, ChatGPT, Claude, Reddit, Discord) to avoid unnecessary remote DoH lookups for `GEOIP,CN`.
   - Adds `,no-resolve` to all LAN `IP-CIDR` rules.
-- **Clean `[MITM]`**: Disabled by default (`enable = false`, `h2 = false`) with no private CA certificate stored in Git.
+- **No `[MITM]` in Remote Config**: `[MITM]` is intentionally omitted so remote updates never overwrite local HTTPS decryption settings or expose private CA certificates. To use HTTPS ad-blocking modules, enable a local-only MITM certificate module in Shadowrocket:
+
+```ini
+#!name=Local MITM Cert
+#!desc=Keep local HTTPS decryption enabled across remote config updates
+
+[MITM]
+enable = true
+h2 = true
+ca-passphrase = <your-passphrase>
+ca-p12 = <your-ca-p12>
+```
