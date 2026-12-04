@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.s
   - `US-DMIT` (`fallback`): Matches `DMIT-US` nodes; prefers Hysteria2 on mobile and falls back to VLESS+Vision TCP automatically without changing the US exit IP.
   - `JP` (`url-test`): Matches `JP-` nodes; selects the lowest-latency Japan node (`tolerance=80`).
   - `Proxy` (`select`): Default general proxy group (`JP`, `US-DMIT`, `PROXY`).
-  - `Claude` (`select`): Strictly pinned to `US-DMIT` / `DMIT-US` nodes or `REJECT` (never `DIRECT` or JP); includes Claude domains and IP CIDRs.
+  - `Claude` (`select`): Strictly pinned to `US-DMIT` or `REJECT` (never `DIRECT` or JP); includes Claude domains and IP CIDRs.
   - `AI` (`select`): Routes OpenAI/ChatGPT, Gemini, Grok, Copilot, and Apple Intelligence relay (`US-DMIT`, `JP`, `Proxy`), placed ahead of `DOMAIN-KEYWORD,google`.
 - **Block HTTP/3 (QUIC / UDP:443)**: Enables `AND,((PROTOCOL,UDP),(DEST-PORT,443)),REJECT-NO-DROP` so iOS apps (X/Twitter, Reddit, YouTube, Instagram, etc.) immediately fall back to TCP/HTTP2 instead of stalling on QUIC-over-TCP over VLESS + Reality + Vision.
 - **Resilient Anti-Leak DNS**:
