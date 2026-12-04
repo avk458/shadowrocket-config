@@ -1,5 +1,5 @@
 #!name=轻量去广告
-#!desc=v20261201-1930 · 通用SDK+HTTPDNS+腾讯视频+爱奇艺+亲宝宝
+#!desc=v20261204-1057 · 通用SDK+HTTPDNS+腾讯视频+爱奇艺+亲宝宝
 #!raw-url=https://raw.githubusercontent.com/avk458/shadowrocket-config/main/adblock-lite.srmodule
 
 [Rule]
@@ -292,7 +292,7 @@ DOMAIN,baiducdncmn3.inter.71edge.com,REJECT
 DOMAIN,bdcdncnc.inter.71edge.com,REJECT
 
 # ==========================================
-# 7. 海外主流广告 SDK (Google / Apple / X / 聚合广告)
+# 7. 海外主流广告 SDK (Google / X / 聚合广告)
 # ==========================================
 # Google Ads / AdMob / App Analytics
 DOMAIN-SUFFIX,doubleclick.net,REJECT
@@ -305,16 +305,7 @@ DOMAIN-SUFFIX,app-measurement.com,REJECT
 DOMAIN-SUFFIX,app-analytics-services.com,REJECT
 DOMAIN-SUFFIX,app-ads-services.com,REJECT
 
-# Apple 广告与遥测（不影响 iCloud / Push / App Store / SafeBrowsing）
-DOMAIN-SUFFIX,iadsdk.apple.com,REJECT
-DOMAIN-SUFFIX,iad.apple.com,REJECT
-DOMAIN-SUFFIX,iadcontent.apple.com,REJECT
-DOMAIN-SUFFIX,iadctest.qwapi.com,REJECT
-DOMAIN-SUFFIX,api-adservices.apple.com,REJECT
-DOMAIN-SUFFIX,advertising.apple.com,REJECT
-DOMAIN-SUFFIX,metrics.icloud.com,REJECT
-DOMAIN-SUFFIX,securemetrics.apple.com,REJECT
-DOMAIN-SUFFIX,supportmetrics.apple.com,REJECT
+# 注：不拦截 Apple iAd / metrics.icloud.com 等系统遥测域名，避免 App Store 唤起确认重试变慢
 
 # X (Twitter) 纯广告与埋点（绝不做 MITM，不影响正常刷推）
 DOMAIN-SUFFIX,ads-api.x.com,REJECT
